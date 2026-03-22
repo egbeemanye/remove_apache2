@@ -1,0 +1,12 @@
+---
+- name: install apache httpd
+  ansible.builtin.apt:
+    name: apache2
+    state: absent
+- name: copy file with owner & permissions
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html
+    owner: root
+    group: root
+    mode: '0644'
